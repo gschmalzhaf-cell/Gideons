@@ -31,10 +31,10 @@
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt
   website: ''
-  release_version: v1.7.1
-  release_date: '2026-11-22'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v1.7.1
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v1.7.1/app-release.apk
+  release_version: v1.7.4
+  release_date: '2026-11-27'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v1.7.4
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v1.7.4/app-release.apk
   download_label: APK laden
 - name: Gideon's Übersetzer
   icon: 🌐
@@ -255,23 +255,43 @@
   release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/tag/v1.1.0
   download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/download/v1.1.0/app-release.apk
   download_label: APK laden
-- name: Gideon's Lieder Editor
-  icon: 🚀
+- name: Gideon's Lieder-Editor
+  icon: 🎵
   slug: lieder-editor
-  app_icon: ''
-  tagline: ''
-  platform: Desktop
+  app_icon: assets/icons/lieder-editor/icon.svg
+  tagline: SongBeamer-Lieder direkt im Browser bearbeiten
+  platform: Web (Browser)
   platform_group: desktop
-  category: Werkzeuge
-  privacy: Lokal & Open Source
-  description: Beschreibung folgt – siehe Repository.
-  long_description: Beschreibung folgt – siehe Repository.
-  features: []
+  category: Musik & Gemeinde
+  privacy: 100 % lokal im Browser · kein Upload
+  accent: '#3B4A8C'
+  description: 'Browser-Editor für Lieder im SongBeamer-Format (.sng) – ohne Server, Konto oder Upload: Strophe, Refrain &
+    Bridge als Karten bearbeiten und als fertige .sng-Datei speichern.'
+  long_description: 'Editor für Lieder im SongBeamer-Format (.sng), komplett im Browser (React + TypeScript + Vite): kein
+    Server, kein Konto, keine Datenbank – nichts wird ins Internet hochgeladen. Einsprachig oder zweisprachig, Liedteile als
+    Karten per Drag & Drop in Abspielreihenfolge, Folien-Vorschau im Hochformat, Klartext-Prüfung vor dem Speichern, automatisches
+    Speichern im Browser und Undo. Live auf GitHub Pages.'
+  features:
+  - SongBeamer-Dateien (.sng) lesen & schreiben – byte-identischer Rundlauf durch Vitest-Unit-Tests mit echten Prüfdateien
+    (UTF-8/UTF-16/Windows-1252, CRLF/LF, BOM)
+  - 'Kopfdaten: Titel (Pflicht), Autor, Melodie, CCLI/Liednummer, Copyright, Notizen + aufklappbare SongBeamer-Felder (Tonart,
+    Takt, BPM, Liederbuch, Bibelstelle …)'
+  - 'Liedteile als Karten: Strophe/Refrain/Bridge u. v. m. hinzufügen, umbenennen, per Drag & Drop (Maus & Touch) in Abspielreihenfolge
+    bringen, wiederholen, löschen; eigene Namen werden sicher als $$M= gespeichert'
+  - 'Zweisprachige Lieder: zwei getrennte Textfelder pro Karte (Sprache 1/2) und Vorschau-Umschalter Beide/1/2 – ohne Steuerzeichen
+    im Text'
+  - Folien-Vorschau im Hochformat wie in der Projektion; lange Folien werden automatisch passend verkleinert, Lesbarkeitstipp
+    ab 9 Zeilen
+  - Klartext-Prüfung vor dem Speichern („Bitte gib dem Lied noch einen Titel.“) mit Klick-zur-Stelle; Dateiname aus dem Titel
+    (z. B. Näher_mein_Gott_zu_Dir.sng)
+  - Jeder Tastendruck wird automatisch im Browser gespeichert („✓ Im Browser gesichert“), Wiederherstellungs-Dialog beim Wiederöffnen,
+    Undo (Strg+Z / Cmd+Z), volle Tastatur- & Tablet-Bedienung
+  - Deploy auf GitHub Pages via GitHub Actions (Build + Tests) bei jedem Push auf main
   language: TypeScript
   repo: https://github.com/gschmalzhaf-cell/Lieder-Editor
-  website: ''
-  release_version: v1.0.0
-  release_date: '2026-11-22'
-  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.0.0
+  website: https://gschmalzhaf-cell.github.io/Lieder-Editor/
+  release_version: v1.2.0
+  release_date: '2026-11-26'
+  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.0
   download_url: ''
   download_label: ''
