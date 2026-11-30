@@ -68,10 +68,10 @@
   language: Python
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer
   website: ''
-  release_version: v1.4.1
-  release_date: '2026-11-22'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/tag/v1.4.1
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/download/v1.4.1/Tolino-Uebersetzer-Setup-1.4.1.exe
+  release_version: v1.7.0
+  release_date: '2026-11-29'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/tag/v1.7.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/download/v1.7.0/Tolino-Uebersetzer-Setup-1.7.0.exe
   download_label: Windows-Installer
 - name: Gideon's Notizen
   icon: 📝
@@ -250,10 +250,10 @@
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi
   website: ''
-  release_version: v1.1.0
-  release_date: '2026-11-21'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/tag/v1.1.0
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/download/v1.1.0/app-release.apk
+  release_version: v1.2.0
+  release_date: '2026-11-28'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/tag/v1.2.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/download/v1.2.0/app-release.apk
   download_label: APK laden
 - name: Gideon's Lieder-Editor
   icon: 🎵
@@ -290,8 +290,8 @@
   language: TypeScript
   repo: https://github.com/gschmalzhaf-cell/Lieder-Editor
   website: https://gschmalzhaf-cell.github.io/Lieder-Editor/
-  release_version: v1.2.0
-  release_date: '2026-11-26'
-  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.0
+  release_version: v1.2.1
+  release_date: '2026-11-28'
+  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.1
   download_url: ''
   download_label: ''
