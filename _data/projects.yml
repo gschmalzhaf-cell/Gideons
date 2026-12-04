@@ -31,17 +31,17 @@
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt
   website: ''
-  release_version: v1.7.4
-  release_date: '2026-11-27'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v1.7.4
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v1.7.4/app-release.apk
+  release_version: v1.8.1
+  release_date: '2026-12-04'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v1.8.1
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v1.8.1/app-release.apk
   download_label: APK laden
 - name: Gideon's Übersetzer
   icon: 🌐
   slug: uebersetzer
   app_icon: assets/icons/uebersetzer/icon.png
   tagline: Offline-Übersetzer für Tolino-EPUBs
-  platform: Windows & CLI
+  platform: Windows · macOS · Linux
   platform_group: desktop
   category: Lesen & Wissen
   privacy: 100 % offline · optional Mistral
@@ -64,14 +64,15 @@
   - 'Optionaler Online-Notnagel: Mistral-API + Mistral OCR – nur nach bewusstem Einschalten mit eigenem API-Key, nie automatisch'
   - 'Saisonales Design & CLI: Kuscheliges saisonales Design (Herbst/Winter/Frühling/Sommer, Hell/Dunkel) abgestimmt mit Installer
     & App-Icon; CLI u. a. für Warteschlange, Retry, Report, Update'
-  - 'Distribution: PyInstaller + Inno-Setup-Installer; CI baut signierte Builds bei jedem Push/Tag'
+  - 'Distribution: PyInstaller + Inno-Setup-Installer; CI baut signierte Windows-Installer bei jedem Push/Tag sowie macOS-
+    (arm64) und Linux-Pakete (x86_64) als Artefakte'
   language: Python
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer
   website: ''
-  release_version: v1.4.1
-  release_date: '2026-11-22'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/tag/v1.4.1
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/download/v1.4.1/Tolino-Uebersetzer-Setup-1.4.1.exe
+  release_version: v1.7.0
+  release_date: '2026-11-29'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/tag/v1.7.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer/releases/download/v1.7.0/Tolino-Uebersetzer-Setup-1.7.0.exe
   download_label: Windows-Installer
 - name: Gideon's Notizen
   icon: 📝
@@ -247,13 +248,15 @@
     Benachrichtigungen bei Hunger, schlechter Gesundheit oder Heimweh'
   - 'Game-Over & Releases: Atmosphärischer Game-Over-Screen mit Geister-Pet & Heiligenschein; signierte APK/AAB-Releases via
     GitHub Actions'
+  - 'v1.2.0 (in Arbeit): entschärftes Balancing (langsamere Decay-Raten, kranke Pets halbieren sich, Offline-Cap 6 h), Bindungs-XP
+    mit Level/Titel/Accessoires und dynamisches Material-You-Theme'
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi
   website: ''
-  release_version: v1.1.0
-  release_date: '2026-11-21'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/tag/v1.1.0
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/download/v1.1.0/app-release.apk
+  release_version: v1.2.0
+  release_date: '2026-11-28'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/tag/v1.2.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi/releases/download/v1.2.0/app-release.apk
   download_label: APK laden
 - name: Gideon's Lieder-Editor
   icon: 🎵
@@ -290,8 +293,46 @@
   language: TypeScript
   repo: https://github.com/gschmalzhaf-cell/Lieder-Editor
   website: https://gschmalzhaf-cell.github.io/Lieder-Editor/
-  release_version: v1.2.0
-  release_date: '2026-11-26'
-  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.0
+  release_version: v1.2.1
+  release_date: '2026-11-28'
+  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.1
   download_url: ''
   download_label: ''
+- name: Gideon's Autorenwerkstatt
+  icon: ✍️
+  slug: autorenwerkstatt
+  app_icon: assets/icons/autorenwerkstatt/icon.png
+  tagline: Schreibprogramm für Romane & Theaterstücke
+  platform: Desktop (Win/macOS/Linux)
+  platform_group: desktop
+  category: Produktivität
+  privacy: Lokal (llama.cpp) · optional Mistral-API
+  accent: '#5B8DD9'
+  description: 'Schreibprogramm für Romane und Theaterstücke in Rust (Tauri 2): Kapitel-/Szenenverwaltung, Figurenprofile,
+    Glossar, Rechtschreib- & Grammatikprüfung, Kontinuitäts- und Stilanalyse, Export als EPUB/PDF/Manuskript.'
+  long_description: 'Schreibprogramm für Romane und Theaterstücke in Rust mit Tauri-2-Frontend: strukturierte Kapitel- und
+    Szenenverwaltung (Werk → Teil/Akt → Kapitel → Szene), Figurenprofile, Glossar, Rechtschreib-/Grammatikprüfung, Thesaurus,
+    Rede- und Satzeichenerkennung, Kontinuitäts- und Stilanalyse sowie Export in EPUB/PDF/Manuskriptformate. KI-Aufgaben laufen
+    wahlweise über die Mistral-API oder ein lokal eingebettetes Modell (llama.cpp, im Prozess – kein Ollama nötig). Projektformat:
+    menschenlesbares Markdown + JSON, git-kompatibel, mit Snapshots.'
+  features:
+  - 'Struktur: Werk → Teil/Akt → Kapitel → Szene mit Corkboard (Scene-Cards) und Drei-Akt-Beat-Sheet'
+  - 'Figuren & Glossar: Profile, Aliase, Erstauftreten; KI-Extraktion per JSON-Schema mit Änderungsprotokoll und fuzzy Merge'
+  - 'Handwerk: Rechtschreibung mit Edit-Distanz-Vorschlägen, Grammatik via nlprule, OpenThesaurus-Panel, Rede-/Satzeichenerkennung,
+    Stilmetriken'
+  - 'Kontinuität: POV-Wechsel-, Timeline- und Glossar-Konsistenzprüfungen; Review-Queue mit Annehmen/Verwerfen + Snapshots
+    (neueste 50 je Szene)'
+  - 'KI-Routing: jede Aufgabe mit bevorzugtem Provider und Fallback-Kette; lokal via llama.cpp (LeoLM, Auto-Download mit RAM-Quantisierung)
+    oder Mistral-API (SSE-Streaming)'
+  - 'Export: EPUB 3 (echtes ZIP), PDF (minimaler Writer ohne externe Libs), Büchermanuskript, Markdown/Plain Text; Trenn-Prüfliste
+    (Wolf-Schneider)'
+  - Schreibstatistik mit Tagesziel (stats.json), Prompt-Bibliothek mit Platzhaltern, LCS-Zeilen-Diff für Snapshots
+  - Ordnerbasiertes Projektformat (work.json + scenes/*.md) – menschenlesbar und git-kompatibel
+  language: Rust
+  repo: https://github.com/gschmalzhaf-cell/Autorenwerkstatt
+  website: ''
+  release_version: app-v0.1.0
+  release_date: '2026-12-04'
+  release_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/tag/app-v0.1.0
+  download_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/download/app-v0.1.0/Autorenwerkstatt_0.1.0_x64-setup.exe
+  download_label: Windows-Installer
