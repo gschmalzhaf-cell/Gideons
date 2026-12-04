@@ -22,6 +22,7 @@ NAME_MAP = {
     "putzplan": "Gideon's Putzplan",
     "gideon-s-tamagotschi": "Gideon's Tamagot(s)chi",
     "lieder-editor": "Gideon's Lieder-Editor",
+    "autorenwerkstatt": "Gideon's Autorenwerkstatt",
 }
 
 SLUG_MAP = {
@@ -34,6 +35,7 @@ SLUG_MAP = {
     "putzplan": "putzplan",
     "gideon-s-tamagotschi": "tamagotschi",
     "lieder-editor": "lieder-editor",
+    "autorenwerkstatt": "autorenwerkstatt",
 }
 
 ICON_MAP = {
@@ -46,6 +48,7 @@ ICON_MAP = {
     "putzplan": "🧹",
     "gideon-s-tamagotschi": "🐣",
     "lieder-editor": "🎵",
+    "autorenwerkstatt": "✍️",
 }
 
 
