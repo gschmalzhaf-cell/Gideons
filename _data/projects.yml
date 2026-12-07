@@ -331,8 +331,8 @@
   language: Rust
   repo: https://github.com/gschmalzhaf-cell/Autorenwerkstatt
   website: ''
-  release_version: app-v0.1.0
+  release_version: app-v0.4.0
   release_date: '2026-12-04'
-  release_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/tag/app-v0.1.0
-  download_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/download/app-v0.1.0/Autorenwerkstatt_0.1.0_x64-setup.exe
+  release_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/tag/app-v0.4.0
+  download_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/download/app-v0.4.0/Autorenwerkstatt_0.4.0_x64-setup.exe
   download_label: Windows-Installer
