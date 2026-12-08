@@ -11,6 +11,7 @@ GitHub-Pages-Übersicht über meine Projekte:
 - 🐣 [Gideon's Tamagot(s)chi](https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi)
 - 🎵 [Gideon's Lieder-Editor](https://github.com/gschmalzhaf-cell/Lieder-Editor) · [Live-Demo](https://gschmalzhaf-cell.github.io/Lieder-Editor/)
 - ✍️ [Gideon's Autorenwerkstatt](https://github.com/gschmalzhaf-cell/Autorenwerkstatt)
+- 🌳 [Gideon's Stammbaum](https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum)
 
 ## Live
 
