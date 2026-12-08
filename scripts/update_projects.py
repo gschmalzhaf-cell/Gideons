@@ -23,6 +23,7 @@ NAME_MAP = {
     "gideon-s-tamagotschi": "Gideon's Tamagot(s)chi",
     "lieder-editor": "Gideon's Lieder-Editor",
     "autorenwerkstatt": "Gideon's Autorenwerkstatt",
+    "gideon-s-stammbaum": "Gideon's Stammbaum",
 }
 
 SLUG_MAP = {
@@ -36,6 +37,7 @@ SLUG_MAP = {
     "gideon-s-tamagotschi": "tamagotschi",
     "lieder-editor": "lieder-editor",
     "autorenwerkstatt": "autorenwerkstatt",
+    "gideon-s-stammbaum": "stammbaum",
 }
 
 ICON_MAP = {
@@ -49,6 +51,7 @@ ICON_MAP = {
     "gideon-s-tamagotschi": "🐣",
     "lieder-editor": "🎵",
     "autorenwerkstatt": "✍️",
+    "gideon-s-stammbaum": "🌳",
 }
 
 

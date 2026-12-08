@@ -328,6 +328,12 @@
     (Wolf-Schneider)'
   - Schreibstatistik mit Tagesziel (stats.json), Prompt-Bibliothek mit Platzhaltern, LCS-Zeilen-Diff für Snapshots
   - Ordnerbasiertes Projektformat (work.json + scenes/*.md) – menschenlesbar und git-kompatibel
+  - 'GUI-Komfort (v0.3.0): Auto-Save + Crash-Recovery, projektweite Suche & Ersetzen (inkl. Regex), Drag & Drop, Import-Assistent
+    (.docx/.md/.txt), Git-Integration (Status/Commit/Push) direkt in der GUI'
+  - 'v0.4.0: automatische Erkennung von Figuren/Glossar/Timeline + Struktur-Berater (Drei-Akt-Balance, Pacing, Dialog-Anteil);
+    erweiterter Buchsatz-Export (A4/A5/Taschenbuch, Schriften, Kopf-/Fußzeilen, EPUB-Cover)'
+  - 'Integrierter Updater (Release-Prüfung beim Start, Download mit Fortschritt); CI-Release-Matrix: Windows (MSI+NSIS), macOS
+    (.dmg), Linux (.AppImage/.deb)'
   language: Rust
   repo: https://github.com/gschmalzhaf-cell/Autorenwerkstatt
   website: ''
@@ -335,4 +341,46 @@
   release_date: '2026-12-04'
   release_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/tag/app-v0.4.0
   download_url: https://github.com/gschmalzhaf-cell/Autorenwerkstatt/releases/download/app-v0.4.0/Autorenwerkstatt_0.4.0_x64-setup.exe
+  download_label: Windows-Installer
+- name: Gideon's Stammbaum
+  icon: 🌳
+  slug: stammbaum
+  app_icon: assets/icons/stammbaum/icon.png
+  tagline: Familienstammbaum erfassen, gestalten & drucken
+  platform: Windows
+  platform_group: desktop
+  category: Alltag & Zuhause
+  privacy: Lokal (JSON) · optional verschlüsselt · KI optional
+  accent: '#7CB342'
+  description: Windows-Desktop-Software zum Erfassen, Gestalten und Drucken deines Familienstammbaums – mit 14 Designs, 4
+    Layouts, GEDCOM-Import/Export, Verwandtschaftsrechner und optionaler KI.
+  long_description: 'Windows-Desktop-Software (Python/Tkinter) zum einfachen Erfassen, Gestalten und Drucken des eigenen Familienstammbaums:
+    Personen mit allen Details, flexible Eltern-/Mehrfachehen-/Zwillingsverwaltung, Fotos oder Monogramm-Avatare, 14 künstlerische
+    Designs & 4 dynamische Layouts, Druck/Export als PDF, SVG, HTML-Familienchronik, Poster und Geburtstagskalender (.ics).
+    Analyse-Werkzeuge wie Verwandtschaftsrechner und Plausibilitätsprüfung, GEDCOM 5.5.1 Import/Export, JSON mit automatischen
+    Backups, optionalem Kennwortschutz (PBKDF2+HMAC) und KI-Assistent (Mistral/Gemini/Antigravity oder offline).'
+  features:
+  - 'Personen erfassen: Vor-/Rufname, Geburtsname, Titel, Geburts-/Sterbedaten & -orte, Ereignisse (Hochzeit, Adoption, Umzug
+    …), Notizen, Fotos/Dokumente'
+  - 'Flexible Beziehungen: unverheiratete Eltern, Patchwork, 2./3. Ehe, Adoptiv-/Pflege-/Stiefkinder, Zwillinge & Mehrlinge,
+    6 Beziehungsarten mit eigenen Linien & Badges (oo, ♡, ∞, o|o …)'
+  - 14 Designs, 5 Kartenstile, 6 Poster-Artworks (inkl. Dark Mode) + 4 Layouts (Klassisch, Lebensbaum, Kompakt quer, Fächer/Kreis)
+    und 5 Ansichten (inkl. Sanduhr)
+  - 'Druck & Export: PDF (Familienbuch, Generationen-Aufteilung, Poster A0–A3, Kacheln mit Schnittmarken), SVG, HTML-Familienchronik,
+    Geburtstagskalender (.ics + HTML)'
+  - 'Analyse: Verwandtschaftsrechner mit Verbindungspfad, Plausibilitätsprüfung (Datumsfehler, Duplikate, isolierte Personen),
+    Geburtstags- & Jubiläumskalender'
+  - 'KI-Assistent: Designvorschlag (online oder offline), Schnellefassung aus Freitext, Kurzbiografien, angereicherte Familienchronik
+    (Mistral/Gemini/Antigravity)'
+  - 'Sicherheit & Portabilität: JSON mit automatischen Backups, portables Medien-Paket (.stammbaum.zip), optionaler Kennwortschutz
+    (PBKDF2-HMAC-SHA256 + HMAC), GEDCOM 5.5.1 Import/Export, DE/EN'
+  - 'Neu in v1.5.0: Einblend-Animationen, KI-Designvorschlag per Copy & Paste, Poster-Artwork „Festlich“, klare Verbindungslinien
+    (Halo), immer sichtbare Badges, kein Produktname in Exporten'
+  language: Python
+  repo: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum
+  website: ''
+  release_version: v1.5.0
+  release_date: '2026-12-08'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/tag/v1.5.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/download/v1.5.0/Gideons-Stammbaum-Setup-1.5.0.exe
   download_label: Windows-Installer
