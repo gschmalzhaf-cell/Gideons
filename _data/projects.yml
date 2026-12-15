@@ -379,8 +379,8 @@
   language: Python
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum
   website: ''
-  release_version: v1.5.0
+  release_version: v1.6.1
   release_date: '2026-12-08'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/tag/v1.5.0
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/download/v1.5.0/Gideons-Stammbaum-Setup-1.5.0.exe
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/tag/v1.6.1
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/download/v1.6.1/Gideons-Stammbaum-Setup-1.6.1.exe
   download_label: Windows-Installer
