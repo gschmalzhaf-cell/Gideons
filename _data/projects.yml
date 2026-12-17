@@ -2,6 +2,7 @@
   icon: 📚
   slug: buecherwelt
   app_icon: assets/icons/buecherwelt/icon.png
+  image: "/assets/img/projects/buecherwelt.jpg"
   tagline: Offline-Bibliothek & Lese-DNA
   platform: Android
   platform_group: android
@@ -40,6 +41,7 @@
   icon: 🌐
   slug: uebersetzer
   app_icon: assets/icons/uebersetzer/icon.png
+  image: "/assets/img/projects/uebersetzer.jpg"
   tagline: Offline-Übersetzer für Tolino-EPUBs
   platform: Windows · macOS · Linux
   platform_group: desktop
@@ -78,6 +80,7 @@
   icon: 📝
   slug: notizen
   app_icon: assets/icons/notizen/icon.png
+  image: "/assets/img/projects/notizen.jpg"
   tagline: Local-first Meeting-Notizen mit Replay
   platform: Windows & macOS
   platform_group: desktop
@@ -114,6 +117,7 @@
   icon: 🌿
   slug: roemerplant
   app_icon: assets/icons/roemerplant/icon.svg
+  image: "/assets/img/projects/roemerplant.jpg"
   tagline: Botanische Pflege & KI-Botaniker
   platform: Android
   platform_group: android
@@ -149,6 +153,7 @@
   icon: 🛒
   slug: einkaufsliste
   app_icon: assets/icons/einkaufsliste/icon.svg
+  image: "/assets/img/projects/einkaufsliste.jpg"
   tagline: Cozy-Seasons-Liste mit Supermarkt-Logik
   platform: Android
   platform_group: android
@@ -185,6 +190,7 @@
   icon: 🧹
   slug: putzplan
   app_icon: assets/icons/putzplan/icon.svg
+  image: "/assets/img/projects/putzplan.jpg"
   tagline: Selbstlernender Haushalts- & Zeitbudget-Plan
   platform: Android
   platform_group: android
@@ -221,6 +227,7 @@
   icon: 🐣
   slug: tamagotschi
   app_icon: assets/icons/tamagotschi/icon.svg
+  image: "/assets/img/projects/tamagotschi.jpg"
   tagline: Retro-Pastell-Taschenhaustier mit Eigenleben
   platform: Android
   platform_group: android
@@ -248,7 +255,7 @@
     Benachrichtigungen bei Hunger, schlechter Gesundheit oder Heimweh'
   - 'Game-Over & Releases: Atmosphärischer Game-Over-Screen mit Geister-Pet & Heiligenschein; signierte APK/AAB-Releases via
     GitHub Actions'
-  - 'v1.2.0 (in Arbeit): entschärftes Balancing (langsamere Decay-Raten, kranke Pets halbieren sich, Offline-Cap 6 h), Bindungs-XP
+  - 'Bindung & Balancing (v1.2.0): verzeihendes Balancing (langsamere Decay-Raten, kranke Pets halbieren sich, Offline-Cap 6 h), Bindungs-XP
     mit Level/Titel/Accessoires und dynamisches Material-You-Theme'
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi
@@ -262,6 +269,7 @@
   icon: 🎵
   slug: lieder-editor
   app_icon: assets/icons/lieder-editor/icon.svg
+  image: "/assets/img/projects/lieder-editor.jpg"
   tagline: SongBeamer-Lieder direkt im Browser bearbeiten
   platform: Web (Browser)
   platform_group: desktop
@@ -302,6 +310,7 @@
   icon: ✍️
   slug: autorenwerkstatt
   app_icon: assets/icons/autorenwerkstatt/icon.png
+  image: "/assets/img/projects/autorenwerkstatt.jpg"
   tagline: Schreibprogramm für Romane & Theaterstücke
   platform: Desktop (Win/macOS/Linux)
   platform_group: desktop
@@ -346,41 +355,45 @@
   icon: 🌳
   slug: stammbaum
   app_icon: assets/icons/stammbaum/icon.png
+  image: "/assets/img/projects/stammbaum.jpg"
   tagline: Familienstammbaum erfassen, gestalten & drucken
   platform: Windows
   platform_group: desktop
   category: Alltag & Zuhause
   privacy: Lokal (JSON) · optional verschlüsselt · KI optional
   accent: '#7CB342'
-  description: Windows-Desktop-Software zum Erfassen, Gestalten und Drucken deines Familienstammbaums – mit 14 Designs, 4
-    Layouts, GEDCOM-Import/Export, Verwandtschaftsrechner und optionaler KI.
-  long_description: 'Windows-Desktop-Software (Python/Tkinter) zum einfachen Erfassen, Gestalten und Drucken des eigenen Familienstammbaums:
-    Personen mit allen Details, flexible Eltern-/Mehrfachehen-/Zwillingsverwaltung, Fotos oder Monogramm-Avatare, 14 künstlerische
-    Designs & 4 dynamische Layouts, Druck/Export als PDF, SVG, HTML-Familienchronik, Poster und Geburtstagskalender (.ics).
-    Analyse-Werkzeuge wie Verwandtschaftsrechner und Plausibilitätsprüfung, GEDCOM 5.5.1 Import/Export, JSON mit automatischen
-    Backups, optionalem Kennwortschutz (PBKDF2+HMAC) und KI-Assistent (Mistral/Gemini/Antigravity oder offline).'
+  description: Windows-Desktop-Software zum Erfassen, Gestalten und Drucken deines Familienstammbaums – mit 14 Designs, 8
+    Buchformaten, dynamischem Layout, GEDCOM-Import/Export, Verwandtschaftsrechner und KI-Recherche.
+  long_description: 'Windows-Desktop-Software (Python/Tkinter) im Storybook-„Familienatelier“-Design mit botanischem Heritage-Artwork
+    zum einfachen Erfassen, Gestalten und Drucken des eigenen Familienstammbaums: Personen mit allen Details, flexible Eltern-/Mehrfachehen-/Zwillings-
+    und Partnerschaften-Verwaltung, Fotos oder Monogramm-Avatare, 14 künstlerische Designs & 4 dynamische Layouts, Druck/Export
+    als PDF & HTML-Familienbuch in 8 wählbaren Buchformaten mit dynamisch lesbarer Seitenaufteilung, SVG, Poster und Geburtstagskalender
+    (.ics). Analyse-Werkzeuge wie Verwandtschaftsrechner und Plausibilitätsprüfung, GEDCOM 5.5.1 Import/Export, JSON mit automatischen
+    Backups, optionalem Kennwortschutz (PBKDF2+HMAC) sowie KI-Assistent & KI-Recherche (Mistral/Gemini/Antigravity oder Copy & Paste)
+    mit 1-Klick-Archivsuche.'
   features:
   - 'Personen erfassen: Vor-/Rufname, Geburtsname, Titel, Geburts-/Sterbedaten & -orte, Ereignisse (Hochzeit, Adoption, Umzug
     …), Notizen, Fotos/Dokumente'
-  - 'Flexible Beziehungen: unverheiratete Eltern, Patchwork, 2./3. Ehe, Adoptiv-/Pflege-/Stiefkinder, Zwillinge & Mehrlinge,
-    6 Beziehungsarten mit eigenen Linien & Badges (oo, ♡, ∞, o|o …)'
-  - 14 Designs, 5 Kartenstile, 6 Poster-Artworks (inkl. Dark Mode) + 4 Layouts (Klassisch, Lebensbaum, Kompakt quer, Fächer/Kreis)
-    und 5 Ansichten (inkl. Sanduhr)
-  - 'Druck & Export: PDF (Familienbuch, Generationen-Aufteilung, Poster A0–A3, Kacheln mit Schnittmarken), SVG, HTML-Familienchronik,
-    Geburtstagskalender (.ics + HTML)'
-  - 'Analyse: Verwandtschaftsrechner mit Verbindungspfad, Plausibilitätsprüfung (Datumsfehler, Duplikate, isolierte Personen),
-    Geburtstags- & Jubiläumskalender'
-  - 'KI-Assistent: Designvorschlag (online oder offline), Schnellefassung aus Freitext, Kurzbiografien, angereicherte Familienchronik
-    (Mistral/Gemini/Antigravity)'
+  - 'Flexible Beziehungen & Partnerschaften: unverheiratete Eltern, Patchwork, 2./3. Ehe, Adoptiv-/Pflege-/Stiefkinder, Zwillinge
+    & Mehrlinge, 6 Beziehungsarten mit eigenen Linien & Badges (oo, ♡, ∞, o|o …) sowie Partnerschaften-Manager inkl. Ein-Klick-Bereinigung
+    leerer Einträge'
+  - 'Storybook-Oberfläche & Designs: „Familienatelier“ mit botanischem Heritage-Artwork, 14 Designs, 5 Kartenstilen, 6 Poster-Artworks
+    (inkl. Dark Mode & Festlich), 4 Layouts (Klassisch, Lebensbaum, Kompakt quer, Fächer/Kreis) und 5 Ansichten (inkl. Sanduhr)'
+  - 'Druck & Export in 8 Buchformaten: PDF- & HTML-Familienbuch (A4/A5/A3, Fotobuch Quadratisch, US Letter) mit dynamisch lesbarer
+    Seitenaufteilung ohne Mikroschrift, Poster A0–A3, Kacheln mit Schnittmarken, SVG und Geburtstagskalender (.ics + HTML, frei
+    wählbares Jahr)'
+  - 'Analyse: Verwandtschaftsrechner mit Verbindungspfad, Plausibilitätsprüfung (Datumsfehler, Duplikate, isolierte Personen,
+    leere Partnerschaften), Geburtstags- & Jubiläumskalender'
+  - 'KI-Recherche & KI-Assistent (v1.9.0): 3-Tab-Dialog zum Finden fehlender Lebensdaten & Verwandter (Copy-&-Paste-Prompt oder
+    angebundene KI) mit Konfidenz-Ampel, Quellenangabe, Überschreibschutz & Undo, 1-Klick-Archivsuche (FamilySearch, CompGen/GEDBAS,
+    Matricula, Archion, Find a Grave, Wikipedia) sowie Designvorschlag, Freitext-Schnellerfassung & Familienchronik'
   - 'Sicherheit & Portabilität: JSON mit automatischen Backups, portables Medien-Paket (.stammbaum.zip), optionaler Kennwortschutz
     (PBKDF2-HMAC-SHA256 + HMAC), GEDCOM 5.5.1 Import/Export, DE/EN'
-  - 'Neu in v1.5.0: Einblend-Animationen, KI-Designvorschlag per Copy & Paste, Poster-Artwork „Festlich“, klare Verbindungslinien
-    (Halo), immer sichtbare Badges, kein Produktname in Exporten'
   language: Python
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum
   website: ''
-  release_version: v1.5.0
-  release_date: '2026-12-08'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/tag/v1.5.0
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/download/v1.5.0/Gideons-Stammbaum-Setup-1.5.0.exe
+  release_version: v1.9.0
+  release_date: '2026-12-15'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/tag/v1.9.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum/releases/download/v1.9.0/Gideons-Stammbaum-Setup-1.9.0.exe
   download_label: Windows-Installer
