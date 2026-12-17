@@ -6,11 +6,15 @@ import re
 import subprocess
 import sys
 
+import urllib.error
+import urllib.request
+
 import yaml
 
 DATA_FILE = "_data/projects.yml"
 USER = os.environ.get("GITHUB_USER", "gschmalzhaf-cell")
 EXCLUDE = {r.strip().lower() for r in os.environ.get("EXCLUDE_REPOS", "Gideons").split(",") if r.strip()}
+API_BASE = "https://api.github.com"
 
 NAME_MAP = {
     "gideon-s-b-cherwelt": "Gideon's Bücherwelt",
@@ -54,16 +58,53 @@ ICON_MAP = {
     "gideon-s-stammbaum": "🌳",
 }
 
+_GH_AVAILABLE = None
+
+
+def _urllib_json(path):
+    url = "%s/%s" % (API_BASE, path.lstrip("/"))
+    headers = {
+        "User-Agent": "Gideons-Update-Projects",
+        "Accept": "application/vnd.github+json",
+    }
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer %s" % token
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            print("! GitHub API HTTP %d fuer %s" % (exc.code, path), file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        print("! GitHub API Fehler fuer %s: %s" % (path, exc), file=sys.stderr)
+        return None
+
 
 def gh_json(path):
-    res = subprocess.run(
-        ["gh", "api", path, "--jq", "."],
-        capture_output=True,
-        text=True,
-    )
-    if res.returncode != 0:
-        return None
-    return json.loads(res.stdout)
+    global _GH_AVAILABLE
+    if _GH_AVAILABLE is not False:
+        try:
+            res = subprocess.run(
+                ["gh", "api", path, "--jq", "."],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                _GH_AVAILABLE = True
+                return json.loads(res.stdout)
+            stderr = (res.stderr or "").lower()
+            if "auth login" in stderr or "not logged" in stderr or "gh_token" in stderr:
+                _GH_AVAILABLE = False
+            elif "http 404" in stderr or "not found" in stderr:
+                return None
+            else:
+                _GH_AVAILABLE = False
+        except (FileNotFoundError, OSError, json.JSONDecodeError):
+            _GH_AVAILABLE = False
+    return _urllib_json(path)
 
 
 def list_public_repos():
@@ -174,6 +215,7 @@ def main():
             "icon": ICON_MAP.get(key, "🚀"),
             "slug": slug,
             "app_icon": "",
+            "image": "/assets/img/projects/%s.jpg" % slug,
             "tagline": "",
             "platform": platform,
             "platform_group": platform_group,

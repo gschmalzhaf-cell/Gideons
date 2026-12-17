@@ -1,0 +1,1191 @@
+/* ==========================================================================
+   Gideon's Projekte 2.0 — Visual FX, Atmospheric Realism & Motion Layer
+   Loaded after assets/css/style.css. Preserves all base tokens & layout.
+   ========================================================================== */
+
+:root {
+  --fx-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --fx-glass-bg: rgba(255, 253, 249, 0.74);
+  --fx-glass-bg-strong: rgba(255, 253, 249, 0.86);
+  --fx-glass-border: rgba(255, 255, 255, 0.72);
+  --fx-glass-highlight: rgba(255, 255, 255, 0.65);
+  --fx-glass-shadow:
+    0 12px 32px -8px rgba(29, 27, 24, 0.14),
+    0 2px 8px rgba(29, 27, 24, 0.06);
+
+  --fx-shadow-cinematic:
+    0 28px 64px -16px rgba(29, 27, 24, 0.22),
+    0 12px 24px -8px rgba(29, 27, 24, 0.1),
+    0 2px 6px rgba(29, 27, 24, 0.06);
+
+  --fx-glare-color: rgba(255, 252, 244, 0.46);
+  --fx-glare-blend: overlay;
+
+  --fx-cursor-glow-primary: rgba(184, 83, 42, 0.085);
+  --fx-cursor-glow-secondary: rgba(36, 106, 94, 0.055);
+
+  --fx-aurora-1: rgba(214, 118, 66, 0.22);
+  --fx-aurora-2: rgba(36, 106, 94, 0.16);
+  --fx-aurora-3: rgba(238, 188, 116, 0.2);
+  --fx-sunbeam-color: rgba(255, 232, 194, 0.42);
+  --fx-sunbeam-blend: soft-light;
+
+  --fx-progress-glow: rgba(184, 83, 42, 0.42);
+  --fx-atelier-opacity: 0.24;
+  --fx-atelier-scrim-top: rgba(247, 244, 238, 0.94);
+  --fx-atelier-scrim-mid: rgba(247, 244, 238, 0.62);
+  --fx-atelier-scrim-bot: rgba(247, 244, 238, 0.96);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fx-glass-bg: rgba(28, 26, 23, 0.68);
+    --fx-glass-bg-strong: rgba(28, 26, 23, 0.84);
+    --fx-glass-border: rgba(255, 242, 224, 0.14);
+    --fx-glass-highlight: rgba(255, 242, 224, 0.12);
+    --fx-glass-shadow:
+      0 18px 42px -10px rgba(0, 0, 0, 0.56),
+      0 4px 12px rgba(0, 0, 0, 0.34);
+
+    --fx-shadow-cinematic:
+      0 34px 74px -16px rgba(0, 0, 0, 0.68),
+      0 14px 28px -8px rgba(0, 0, 0, 0.46),
+      0 0 0 1px rgba(255, 242, 224, 0.08);
+
+    --fx-glare-color: rgba(255, 230, 198, 0.18);
+    --fx-glare-blend: screen;
+
+    --fx-cursor-glow-primary: rgba(224, 122, 79, 0.11);
+    --fx-cursor-glow-secondary: rgba(88, 176, 156, 0.075);
+
+    --fx-aurora-1: rgba(224, 122, 79, 0.2);
+    --fx-aurora-2: rgba(88, 176, 156, 0.15);
+    --fx-aurora-3: rgba(242, 176, 98, 0.14);
+    --fx-sunbeam-color: rgba(255, 212, 156, 0.16);
+    --fx-sunbeam-blend: screen;
+
+    --fx-progress-glow: rgba(224, 122, 79, 0.52);
+    --fx-atelier-opacity: 0.22;
+    --fx-atelier-scrim-top: rgba(20, 19, 17, 0.94);
+    --fx-atelier-scrim-mid: rgba(20, 19, 17, 0.64);
+    --fx-atelier-scrim-bot: rgba(20, 19, 17, 0.96);
+  }
+}
+
+:root[data-theme="dark"] {
+  --fx-glass-bg: rgba(28, 26, 23, 0.68);
+  --fx-glass-bg-strong: rgba(28, 26, 23, 0.84);
+  --fx-glass-border: rgba(255, 242, 224, 0.14);
+  --fx-glass-highlight: rgba(255, 242, 224, 0.12);
+  --fx-glass-shadow:
+    0 18px 42px -10px rgba(0, 0, 0, 0.56),
+    0 4px 12px rgba(0, 0, 0, 0.34);
+
+  --fx-shadow-cinematic:
+    0 34px 74px -16px rgba(0, 0, 0, 0.68),
+    0 14px 28px -8px rgba(0, 0, 0, 0.46),
+    0 0 0 1px rgba(255, 242, 224, 0.08);
+
+  --fx-glare-color: rgba(255, 230, 198, 0.18);
+  --fx-glare-blend: screen;
+
+  --fx-cursor-glow-primary: rgba(224, 122, 79, 0.11);
+  --fx-cursor-glow-secondary: rgba(88, 176, 156, 0.075);
+
+  --fx-aurora-1: rgba(224, 122, 79, 0.2);
+  --fx-aurora-2: rgba(88, 176, 156, 0.15);
+  --fx-aurora-3: rgba(242, 176, 98, 0.14);
+  --fx-sunbeam-color: rgba(255, 212, 156, 0.16);
+  --fx-sunbeam-blend: screen;
+
+  --fx-progress-glow: rgba(224, 122, 79, 0.52);
+  --fx-atelier-opacity: 0.22;
+  --fx-atelier-scrim-top: rgba(20, 19, 17, 0.94);
+  --fx-atelier-scrim-mid: rgba(20, 19, 17, 0.64);
+  --fx-atelier-scrim-bot: rgba(20, 19, 17, 0.96);
+}
+
+/* ==========================================================================
+   1. Stacking Context, Scroll Progress Bar, Ambient Canvas & Cursor Glow
+   ========================================================================== */
+
+/* Keep sticky header intact (position: sticky; z-index: 50 in style.css)
+   while lifting main & footer cleanly above the fixed ambient canvas */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+
+.fx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  background: linear-gradient(
+    90deg,
+    var(--teal) 0%,
+    var(--accent) 55%,
+    #f0a868 100%
+  );
+  box-shadow:
+    0 0 12px var(--fx-progress-glow),
+    0 0 4px rgba(240, 168, 104, 0.5);
+  will-change: transform;
+}
+
+#fx-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.fx-cursor-glow {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-cursor-glow {
+    display: block;
+    background: radial-gradient(
+      580px circle at var(--cx, 50%) var(--cy, 22%),
+      var(--fx-cursor-glow-primary) 0%,
+      var(--fx-cursor-glow-secondary) 38%,
+      transparent 72%
+    );
+    will-change: background;
+  }
+}
+
+/* ==========================================================================
+   2. Atmospheric Hero Aurora & Volumetric Sunbeams
+   ========================================================================== */
+
+.hero,
+.not-found {
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero > .container,
+.not-found > :not(.fx-aurora):not(.fx-sunbeam) {
+  position: relative;
+  z-index: 2;
+}
+
+.fx-aurora {
+  position: absolute;
+  inset: -28% -14%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+  filter: blur(54px);
+  background:
+    radial-gradient(ellipse 46% 42% at 74% 26%, var(--fx-aurora-1), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 22% 32%, var(--fx-aurora-2), transparent 68%),
+    radial-gradient(ellipse 36% 32% at 54% 64%, var(--fx-aurora-3), transparent 70%);
+  animation: fx-aurora-drift 22s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.fx-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 8% 12%;
+  background:
+    radial-gradient(ellipse 44% 36% at 32% 68%, var(--fx-aurora-1), transparent 72%),
+    radial-gradient(ellipse 40% 34% at 78% 54%, var(--fx-aurora-2), transparent 70%);
+  animation: fx-aurora-drift-alt 28s ease-in-out infinite alternate;
+}
+
+.fx-sunbeam {
+  position: absolute;
+  inset: -24% -12%;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: var(--fx-sunbeam-blend);
+  background:
+    linear-gradient(
+      118deg,
+      transparent 16%,
+      var(--fx-sunbeam-color) 28%,
+      transparent 40%,
+      var(--fx-sunbeam-color) 52%,
+      transparent 66%,
+      var(--fx-sunbeam-color) 76%,
+      transparent 88%
+    );
+  mask-image: radial-gradient(ellipse 75% 75% at 68% 12%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 68% 12%, #000 10%, transparent 78%);
+  filter: blur(18px);
+  opacity: 0.78;
+  transform-origin: 70% 0%;
+  animation: fx-sunbeam-sway 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes fx-aurora-drift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2.5%, 2%, 0) scale(1.06) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.03) rotate(-1.5deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes fx-aurora-drift-alt {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-3%, -2.5%, 0) scale(0.96);
+  }
+}
+
+@keyframes fx-sunbeam-sway {
+  0% {
+    transform: rotate(-3deg) translate3d(-1.5%, 0, 0) scale(1);
+    opacity: 0.62;
+  }
+  50% {
+    transform: rotate(2.5deg) translate3d(1.5%, 1%, 0) scale(1.04);
+    opacity: 0.86;
+  }
+  100% {
+    transform: rotate(-1.5deg) translate3d(0.5%, -1%, 0) scale(1.01);
+    opacity: 0.7;
+  }
+}
+
+/* ==========================================================================
+   3. Cinematic Hero Frame, Glass Sheen & Floating Badges
+   ========================================================================== */
+
+.hero-visual {
+  position: relative;
+  perspective: 1200px;
+}
+
+.hero-frame {
+  position: relative;
+  box-shadow: var(--fx-shadow-cinematic);
+  border-color: color-mix(in srgb, var(--border-strong) 75%, transparent);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-frame-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.hero-frame img {
+  transition: scale 0.7s var(--fx-ease-spring), filter 0.5s ease;
+  scale: 1.06;
+}
+
+.hero-frame:hover img {
+  scale: 1.095;
+}
+
+.hero-caption {
+  position: relative;
+  z-index: 4;
+  background: var(--fx-glass-bg-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Periodic & hover glass sheen sweep */
+.fx-hero-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.fx-hero-sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 55%;
+  background: linear-gradient(
+    112deg,
+    transparent 10%,
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(255, 250, 240, 0.42) 50%,
+    rgba(255, 255, 255, 0.12) 62%,
+    transparent 90%
+  );
+  transform: skewX(-18deg) translateX(0);
+  animation: fx-sheen-sweep 9.5s var(--fx-ease-out-expo) infinite;
+}
+
+.hero-frame:hover .fx-hero-sheen::before,
+.project-hero-banner:hover .fx-hero-sheen::before {
+  animation-duration: 3.2s;
+}
+
+@keyframes fx-sheen-sweep {
+  0%,
+  72% {
+    transform: skewX(-18deg) translateX(0);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  96% {
+    transform: skewX(-18deg) translateX(420%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: skewX(-18deg) translateX(420%);
+    opacity: 0;
+  }
+}
+
+/* Floating Glassmorphism Status Pills */
+.fx-floating-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.fx-floating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--fx-glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--fx-glass-border);
+  box-shadow:
+    var(--fx-glass-shadow),
+    inset 0 1px 0 var(--fx-glass-highlight);
+  white-space: nowrap;
+  pointer-events: auto;
+  animation: fx-float-slow 6.4s ease-in-out infinite;
+  will-change: translate;
+}
+
+.fx-floating-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--card-accent, var(--accent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--card-accent, var(--accent)) 75%, transparent);
+  flex-shrink: 0;
+}
+
+.fx-floating-badge--2,
+.fx-floating-badge:nth-of-type(2n) {
+  animation: fx-float-delayed 7.6s ease-in-out -2.2s infinite;
+}
+
+.fx-floating-badge--2::before,
+.fx-floating-badge:nth-of-type(2n)::before {
+  background: var(--teal);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--teal) 75%, transparent);
+}
+
+.fx-floating-badge--3,
+.fx-floating-badge:nth-of-type(3n) {
+  animation: fx-float-slow 8.2s ease-in-out -4s infinite;
+}
+
+/* Direct-child absolute placement inside .hero-frame, .hero-visual or .project-hero-banner */
+.hero-frame > .fx-floating-badge,
+.hero-visual > .fx-floating-badge,
+.project-hero-banner > .fx-floating-badge {
+  position: absolute;
+  z-index: 5;
+}
+
+.hero-frame > .fx-floating-badge--1,
+.hero-visual > .fx-floating-badge--1,
+.project-hero-banner > .fx-floating-badge--1,
+.hero-frame > .fx-floating-badge:nth-of-type(1),
+.hero-visual > .fx-floating-badge:nth-of-type(1),
+.project-hero-banner > .fx-floating-badge:nth-of-type(1) {
+  top: 14px;
+  left: 14px;
+  right: auto;
+}
+
+.hero-frame > .fx-floating-badge--2,
+.hero-visual > .fx-floating-badge--2,
+.project-hero-banner > .fx-floating-badge--2,
+.hero-frame > .fx-floating-badge:nth-of-type(2),
+.hero-visual > .fx-floating-badge:nth-of-type(2),
+.project-hero-banner > .fx-floating-badge:nth-of-type(2) {
+  top: 14px;
+  right: 14px;
+  left: auto;
+}
+
+.hero-frame > .fx-floating-badge--3,
+.hero-visual > .fx-floating-badge--3,
+.hero-frame > .fx-floating-badge:nth-of-type(3),
+.hero-visual > .fx-floating-badge:nth-of-type(3) {
+  bottom: 58px;
+  left: 14px;
+  top: auto;
+  right: auto;
+}
+
+.project-hero-banner > .fx-floating-badge--3,
+.project-hero-banner > .fx-floating-badge:nth-of-type(3) {
+  bottom: 16px;
+  left: 16px;
+  top: auto;
+  right: auto;
+}
+
+/* Explicit modifier helpers */
+.fx-floating-badge--tl { top: 14px; left: 14px; right: auto; bottom: auto; }
+.fx-floating-badge--tr { top: 14px; right: 14px; left: auto; bottom: auto; }
+.fx-floating-badge--bl { bottom: 58px; left: 14px; top: auto; right: auto; }
+.fx-floating-badge--br { bottom: 58px; right: 14px; top: auto; left: auto; }
+
+@keyframes fx-float-slow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes fx-float-delayed {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 5px;
+  }
+}
+
+/* ==========================================================================
+   4. Choreographed Scroll Reveals & Filter Re-Entrance
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(22px) scale(0.98);
+    transition:
+      opacity 0.68s var(--fx-ease-spring) var(--reveal-delay, 0ms),
+      transform 0.72s var(--fx-ease-spring) var(--reveal-delay, 0ms),
+      filter 0.62s var(--fx-ease-spring) var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card.fx-card-enter,
+.project-card.fx-card-enter {
+  animation: fx-card-pop 0.44s var(--fx-ease-spring) both;
+}
+
+@keyframes fx-card-pop {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   5. Project Cards 2.0 — Photorealistic Media, 3D Tilt, Glare & --card-accent
+   ========================================================================== */
+
+.card,
+.project-card {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Top animated accent hairline */
+.card::before,
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--card-accent, var(--accent)) 50%,
+    transparent 100%
+  );
+  opacity: 0.65;
+  transform: scaleX(0.32);
+  transition: transform 0.48s var(--fx-ease-spring), opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::before,
+.project-card:hover::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 16:9 Photorealistic Cover Banner (bleeds flush inside .card padding: 1.55rem) */
+.project-card-media {
+  position: relative;
+  margin: -1.55rem -1.55rem 1.25rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.68s var(--fx-ease-spring), filter 0.45s ease;
+  will-change: transform;
+}
+
+.card:hover .project-card-media img,
+.project-card:hover .project-card-media img {
+  transform: scale(1.06);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+.project-card-media-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 95% 85% at 50% 42%,
+      transparent 48%,
+      rgba(20, 18, 15, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 52%,
+      color-mix(in srgb, var(--card-accent, var(--accent)) 12%, transparent) 78%,
+      var(--bg-elevated) 100%
+    );
+  transition: opacity 0.35s ease;
+}
+
+/* Dynamic --card-accent ambient hover glow & rim highlight */
+.card:hover,
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 48%, var(--border-strong));
+  box-shadow:
+    0 22px 44px -14px rgba(20, 18, 15, 0.16),
+    0 0 0 1px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent),
+    0 14px 36px -12px color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent);
+}
+
+:root[data-theme="dark"] .card:hover,
+:root[data-theme="dark"] .project-card:hover {
+  box-shadow:
+    0 26px 54px -14px rgba(0, 0, 0, 0.58),
+    0 0 0 1px color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent),
+    0 14px 40px -12px color-mix(in srgb, var(--card-accent, var(--accent)) 32%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card:hover,
+  :root:not([data-theme="light"]) .project-card:hover {
+    box-shadow:
+      0 26px 54px -14px rgba(0, 0, 0, 0.58),
+      0 0 0 1px color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent),
+      0 14px 40px -12px color-mix(in srgb, var(--card-accent, var(--accent)) 32%, transparent);
+  }
+}
+
+/* Floating App Icon spring lift */
+.card-icon-img,
+.card-icon {
+  transition:
+    transform 0.42s var(--fx-ease-spring),
+    box-shadow 0.36s ease,
+    border-color 0.36s ease;
+}
+
+.card:hover .card-icon-img,
+.card:hover .card-icon,
+.project-card:hover .card-icon-img,
+.project-card:hover .card-icon {
+  transform: translateY(-3px) scale(1.06) rotate(-1.5deg);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 48%, var(--border));
+  box-shadow:
+    0 10px 22px -6px color-mix(in srgb, var(--card-accent, var(--accent)) 42%, rgba(0, 0, 0, 0.22));
+}
+
+.card h2 a:hover,
+.project-card h2 a:hover {
+  color: var(--card-accent, var(--accent));
+}
+
+/* 3D Perspective Tilt (scoped so unrevealed .reveal elements keep their entrance transform) */
+.fx-tilt-card:not(.reveal),
+.fx-tilt-card.reveal.is-visible {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition:
+    transform 0.38s var(--fx-ease-spring),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease,
+    opacity 0.68s var(--fx-ease-spring) var(--reveal-delay, 0ms),
+    filter 0.62s var(--fx-ease-spring) var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-tilt-card:not(.reveal):hover,
+  .fx-tilt-card.reveal.is-visible:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.32s ease,
+      border-color 0.32s ease;
+  }
+
+  .hero-frame.fx-tilt-card:hover {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px);
+  }
+}
+
+/* Dynamic Specular Spotlight Glare */
+.fx-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--fx-glare-color) 0%,
+    transparent 65%
+  );
+  mix-blend-mode: var(--fx-glare-blend);
+  transition: opacity 0.32s ease;
+}
+
+/* ==========================================================================
+   6. Magnetic Shimmer Buttons & Tactile Click Ripple
+   ========================================================================== */
+
+.btn,
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after,
+.btn-primary::after,
+.btn-secondary::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 46%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.18) 54%,
+    transparent 76%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.65s var(--fx-ease-out-expo);
+}
+
+.btn:hover::after,
+.btn-primary:hover::after,
+.btn-secondary:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.btn:not(.btn-secondary):not(.btn-ghost):hover,
+.btn-primary:hover {
+  box-shadow:
+    0 10px 24px -6px color-mix(in srgb, var(--card-accent, var(--accent)) 52%, transparent),
+    0 2px 6px rgba(29, 27, 24, 0.12);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
+}
+
+.fx-magnetic {
+  will-change: transform;
+  transition:
+    transform 0.34s var(--fx-ease-spring),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.42);
+  transform: scale(0);
+  animation: fx-ripple-expand 0.62s var(--fx-ease-out-expo) forwards;
+}
+
+.btn-secondary .fx-ripple,
+.btn-ghost .fx-ripple {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+@keyframes fx-ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   7. Atelier / Principles Band — Parallax Background & Glassmorphism Cards
+   ========================================================================== */
+
+.fx-atelier-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.fx-atelier-bg {
+  position: absolute;
+  inset: -14% 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-atelier-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--fx-atelier-opacity);
+  scale: 1.08;
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.fx-atelier-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--fx-atelier-scrim-top) 0%,
+    var(--fx-atelier-scrim-mid) 35%,
+    var(--fx-atelier-scrim-mid) 68%,
+    var(--fx-atelier-scrim-bot) 100%
+  );
+}
+
+.fx-atelier-band > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.principle-item,
+.principle-card,
+.principle {
+  position: relative;
+  overflow: hidden;
+  background: var(--fx-glass-bg);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid var(--fx-glass-border);
+  box-shadow:
+    var(--fx-glass-shadow),
+    inset 0 1px 0 var(--fx-glass-highlight);
+  transition:
+    transform 0.4s var(--fx-ease-spring),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.principle-item:hover,
+.principle-card:hover,
+.principle:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--fx-glass-border));
+  box-shadow:
+    0 22px 44px -14px rgba(20, 18, 15, 0.18),
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    inset 0 1px 0 var(--fx-glass-highlight);
+}
+
+/* ==========================================================================
+   8. Project Detail Page — Cinematic Hero Banner & Accent Aura
+   ========================================================================== */
+
+.project-hero-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  aspect-ratio: 21 / 9;
+  min-height: 240px;
+  max-height: 400px;
+  background: var(--bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 28%, var(--border));
+  box-shadow:
+    var(--fx-shadow-cinematic),
+    0 0 64px -22px color-mix(in srgb, var(--card-accent, var(--accent)) 36%, transparent);
+  isolation: isolate;
+}
+
+.detail-hero > .project-hero-banner {
+  margin: -2.25rem -2.25rem 1.85rem;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: none;
+}
+
+.project-hero-media {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  z-index: 0;
+}
+
+.project-hero-media img,
+.project-hero-banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  scale: 1.06;
+  transition: scale 0.7s var(--fx-ease-spring);
+}
+
+.project-hero-banner:hover .project-hero-media img,
+.project-hero-banner:hover > img {
+  scale: 1.09;
+}
+
+.project-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 19, 17, 0.08) 0%,
+      rgba(20, 19, 17, 0.22) 56%,
+      rgba(20, 19, 17, 0.64) 100%
+    ),
+    radial-gradient(
+      ellipse 72% 65% at 16% 88%,
+      color-mix(in srgb, var(--card-accent, var(--accent)) 32%, transparent),
+      transparent 72%
+    );
+}
+
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 22%, var(--border));
+  box-shadow:
+    var(--shadow-md),
+    0 0 54px -26px color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent);
+}
+
+.detail-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    var(--card-accent, var(--accent)) 0%,
+    var(--teal) 60%,
+    transparent 100%
+  );
+  opacity: 0.85;
+}
+
+.detail-actions .btn-primary {
+  background: var(--card-accent, var(--accent));
+  color: #fffdf9;
+  box-shadow:
+    0 8px 24px -6px color-mix(in srgb, var(--card-accent, var(--accent)) 56%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.detail-actions .btn-primary:hover {
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 88%, #000);
+  color: #fffdf9;
+  box-shadow:
+    0 12px 30px -6px color-mix(in srgb, var(--card-accent, var(--accent)) 68%, transparent),
+    0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.36s var(--fx-ease-spring),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--card-accent, var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 40%, var(--border-strong));
+  box-shadow:
+    var(--shadow-md),
+    0 10px 26px -14px color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
+}
+
+.feature-card:hover::before {
+  opacity: 0.9;
+}
+
+.pager-link {
+  transition:
+    transform 0.32s var(--fx-ease-spring),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.2s ease;
+}
+
+.pager-link:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 45%, var(--border-strong));
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   9. Responsive Fine-Tuning
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .project-hero-banner {
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+  }
+
+  .fx-aurora {
+    filter: blur(42px);
+  }
+}
+
+@media (max-width: 640px) {
+  .fx-floating-badge {
+    font-size: 0.7rem;
+    padding: 0.32rem 0.62rem;
+    gap: 0.35rem;
+  }
+
+  .hero-frame > .fx-floating-badge--1,
+  .hero-visual > .fx-floating-badge--1,
+  .hero-frame > .fx-floating-badge:nth-of-type(1),
+  .hero-visual > .fx-floating-badge:nth-of-type(1) {
+    top: 10px;
+    left: 10px;
+  }
+
+  .hero-frame > .fx-floating-badge--2,
+  .hero-visual > .fx-floating-badge--2,
+  .hero-frame > .fx-floating-badge:nth-of-type(2),
+  .hero-visual > .fx-floating-badge:nth-of-type(2) {
+    top: 10px;
+    right: 10px;
+  }
+
+  /* Keep hero image clean & unobstructed on narrow screens */
+  .hero-frame > .fx-floating-badge--3,
+  .hero-visual > .fx-floating-badge--3,
+  .hero-frame > .fx-floating-badge:nth-of-type(3),
+  .hero-visual > .fx-floating-badge:nth-of-type(3) {
+    display: none;
+  }
+
+  .project-hero-banner {
+    aspect-ratio: 16 / 10;
+    min-height: 180px;
+  }
+
+  .detail-hero > .project-hero-banner {
+    margin: -1.5rem -1.5rem 1.35rem;
+  }
+
+  .fx-sunbeam {
+    opacity: 0.45;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fx-tilt-card,
+  .fx-tilt-card:hover,
+  .fx-tilt-card.reveal.is-visible,
+  .fx-tilt-card.reveal.is-visible:hover {
+    transform: none;
+  }
+
+  .fx-card-glare,
+  .fx-cursor-glow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   10. Accessibility — Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  #fx-ambient-canvas,
+  .fx-cursor-glow {
+    display: none !important;
+  }
+
+  .fx-aurora,
+  .fx-aurora::after,
+  .fx-sunbeam,
+  .fx-hero-sheen::before,
+  .fx-floating-badge,
+  .fx-ripple {
+    animation: none !important;
+  }
+
+  .fx-tilt-card,
+  .fx-tilt-card:hover,
+  .fx-tilt-card.reveal.is-visible,
+  .fx-tilt-card.reveal.is-visible:hover,
+  .fx-magnetic,
+  .project-card-media img,
+  .hero-frame img,
+  .project-hero-media img,
+  .card-icon-img,
+  .card-icon,
+  .principle-item:hover,
+  .principle-card:hover,
+  .principle:hover {
+    transform: none !important;
+    scale: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .card.fx-card-enter,
+  .project-card.fx-card-enter {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .fx-card-glare {
+    display: none !important;
+  }
+}

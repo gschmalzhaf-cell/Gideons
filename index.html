@@ -13,6 +13,8 @@
 
   <main>
     <section class="hero">
+      <div class="fx-aurora" aria-hidden="true"></div>
+      <div class="fx-sunbeam" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="hero-kicker">Open-Source-Werkstatt · Lokal zuerst</span>
@@ -23,33 +25,43 @@
             und komplett Open Source auf GitHub.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="#projekte">Projekte entdecken ↓</a>
-            <a class="btn btn-secondary" href="https://github.com/gschmalzhaf-cell" target="_blank" rel="noopener">GitHub-Profil ↗</a>
+            <a class="btn btn-primary fx-magnetic" href="#projekte">Projekte entdecken ↓</a>
+            <a class="btn btn-secondary fx-magnetic" href="https://github.com/gschmalzhaf-cell" target="_blank" rel="noopener">GitHub-Profil ↗</a>
           </div>
           <div class="hero-stats" aria-label="Überblick">
             <div class="hero-stat">
-              <span class="hero-stat-value">{{ total_projects }}</span>
+              <span class="hero-stat-value" data-count-to="{{ total_projects }}">{{ total_projects }}</span>
               <span class="hero-stat-label">Open-Source-Apps</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-value">{{ android_projects.size }} / {{ desktop_projects.size }}</span>
+              <span class="hero-stat-value"><span data-count-to="{{ android_projects.size }}">{{ android_projects.size }}</span> / <span data-count-to="{{ desktop_projects.size }}">{{ desktop_projects.size }}</span></span>
               <span class="hero-stat-label">Android / Desktop</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-value">100 %</span>
+              <span class="hero-stat-value" data-count-to="100" data-count-suffix=" %">100 %</span>
               <span class="hero-stat-label">Lokal &amp; privat</span>
             </div>
           </div>
         </div>
 
         <div class="hero-visual">
-          <figure class="hero-frame" style="margin: 0;">
-            <img
-              src="{{ '/assets/img/hero-atelier.jpg' | relative_url }}"
-              alt="Illustration von Gideons digitaler Werkstatt mit Buch, Monstera-Pflanze, Notizbuch und Retro-Taschenhaustier"
-              width="1280"
-              height="720"
-            >
+          <figure class="hero-frame fx-tilt-card" style="margin: 0;">
+            <div class="hero-frame-media">
+              <img
+                src="{{ '/assets/img/hero-atelier.jpg' | relative_url }}"
+                alt="Fotorealistische Ansicht von Gideons digitaler Werkstatt mit warmem Tageslicht, Notizbuch und Schreibtisch"
+                width="1280"
+                height="720"
+                data-parallax="0.12"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </div>
+            <div class="fx-hero-sheen" aria-hidden="true"></div>
+            <div class="fx-card-glare" aria-hidden="true"></div>
+            <span class="fx-floating-badge fx-floating-badge--1" aria-hidden="true">{{ site.data.projects.size }} Werkzeuge</span>
+            <span class="fx-floating-badge fx-floating-badge--2" aria-hidden="true">100 % Lokal &amp; Privat</span>
+            <span class="fx-floating-badge fx-floating-badge--3" aria-hidden="true">Open Source</span>
             <figcaption class="hero-caption">
               <strong>Gideons Atelier</strong>
               <span>Signierte APK- &amp; Windows-Releases direkt via GitHub</span>
@@ -91,15 +103,27 @@
           </div>
         </div>
 
-        <div class="grid" id="project-grid">
+        <div class="grid project-grid" id="project-grid">
           {% for project in site.data.projects %}
           {% assign search_blob = project.name | append: ' ' | append: project.tagline | append: ' ' | append: project.description | append: ' ' | append: project.language | append: ' ' | append: project.platform | append: ' ' | append: project.category %}
           <article
-            class="card reveal"
+            class="card project-card fx-tilt-card reveal"
             data-project-card
             data-platform-group="{{ project.platform_group | default: 'other' }}"
             data-search="{{ search_blob | escape }}"
+            style="--card-accent: {{ project.accent | default: '#c85a32' }};"
           >
+            <div class="project-card-media">
+              <img
+                src="{{ project.image | default: '/assets/img/hero-atelier.jpg' | relative_url }}"
+                alt="{{ project.name }}"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="project-card-media-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="fx-card-glare" aria-hidden="true"></div>
+
             <div class="card-top">
               {% if project.app_icon and project.app_icon != "" %}
               <img
@@ -142,9 +166,9 @@
 
             <div class="card-footer">
               <div class="card-links">
-                <a class="btn btn-sm" href="{{ '/projekte/' | append: project.slug | append: '/' | relative_url }}">Details</a>
+                <a class="btn btn-primary btn-sm fx-magnetic" href="{{ '/projekte/' | append: project.slug | append: '/' | relative_url }}">Details</a>
                 {% if project.download_url and project.download_url != "" %}
-                <a class="btn btn-secondary btn-sm" href="{{ project.download_url }}" target="_blank" rel="noopener">{{ project.download_label | default: "Download" }} ↓</a>
+                <a class="btn btn-secondary btn-sm fx-magnetic" href="{{ project.download_url }}" target="_blank" rel="noopener">{{ project.download_label | default: "Download" }} ↓</a>
                 {% endif %}
               </div>
               <a class="btn btn-ghost btn-sm" href="{{ project.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -156,12 +180,15 @@
         <div id="empty-state" class="empty-state" hidden>
           <h3>Keine passenden Projekte gefunden</h3>
           <p>Probiere einen anderen Suchbegriff oder setze den Plattform-Filter zurück.</p>
-          <button type="button" id="reset-filters" class="btn btn-secondary btn-sm">Filter zurücksetzen</button>
+          <button type="button" id="reset-filters" class="btn btn-secondary btn-sm fx-magnetic">Filter zurücksetzen</button>
         </div>
       </div>
     </section>
 
-    <section id="prinzipien" class="principles-section">
+    <section id="prinzipien" class="principles-section fx-atelier-band">
+      <div class="fx-atelier-bg" data-parallax="0.1" aria-hidden="true">
+        <img src="{{ '/assets/img/atelier-ambient.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
+      </div>
       <div class="container">
         <div class="section-header">
           <div>
@@ -170,7 +197,8 @@
           </div>
         </div>
         <div class="principles-grid">
-          <div class="principle-item reveal">
+          <div class="principle-item principle-card fx-tilt-card reveal">
+            <div class="fx-card-glare" aria-hidden="true"></div>
             <div class="principle-num">01 · LOKAL ZUERST</div>
             <h3>Deine Daten bleiben bei dir</h3>
             <p>
@@ -178,7 +206,8 @@
               direkt auf deinem Gerät – ohne Account-Pflicht und ohne fremde Cloud.
             </p>
           </div>
-          <div class="principle-item reveal">
+          <div class="principle-item principle-card fx-tilt-card reveal">
+            <div class="fx-card-glare" aria-hidden="true"></div>
             <div class="principle-num">02 · OPTIONALE KI</div>
             <h3>Intelligenz nur auf Wunsch</h3>
             <p>
@@ -186,7 +215,8 @@
               eigenen API-Key – transparent, abschaltbar und niemals im Hintergrund.
             </p>
           </div>
-          <div class="principle-item reveal">
+          <div class="principle-item principle-card fx-tilt-card reveal">
+            <div class="fx-card-glare" aria-hidden="true"></div>
             <div class="principle-num">03 · OPEN SOURCE</div>
             <h3>Automatisch &amp; überprüfbar</h3>
             <p>

@@ -30,6 +30,11 @@ def main():
             findings.append("**%s**: kein App-Icon hinterlegt – Icon aus dem Repo unter assets/icons/ ablegen" % name)
         elif not (ROOT / icon).exists():
             findings.append("**%s**: App-Icon-Datei fehlt im Repo: %s" % (name, icon))
+        image = p.get("image") or ""
+        if not image:
+            findings.append("**%s**: kein Projekt-Artwork (`image`) hinterlegt – z. B. /assets/img/projects/%s.jpg" % (name, slug or "<slug>"))
+        elif not (ROOT / image.lstrip("/")).exists():
+            findings.append("**%s**: Projekt-Artwork-Datei fehlt im Repo: %s" % (name, image))
         if not p.get("platform"):
             findings.append("**%s**: Plattform-Angabe fehlt in _data/projects.yml" % name)
         if not p.get("release_version"):

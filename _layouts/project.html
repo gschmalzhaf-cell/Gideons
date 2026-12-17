@@ -23,10 +23,31 @@
 <body>
   {% include header.html %}
 
-  <main class="container detail">
+  <main class="container detail" style="--card-accent: {{ p.accent | default: '#c85a32' }};">
     <a class="back-link" href="{{ '/#projekte' | relative_url }}">← Zurück zur Übersicht</a>
 
     <section class="detail-hero">
+      <div class="project-hero-banner">
+        <div class="fx-aurora" aria-hidden="true"></div>
+        <div class="project-hero-media">
+          <img
+            src="{{ p.image | default: '/assets/img/hero-atelier.jpg' | relative_url }}"
+            alt="{{ p.name }}"
+            data-parallax="0.14"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="project-hero-overlay" aria-hidden="true"></div>
+        <div class="fx-hero-sheen" aria-hidden="true"></div>
+        {% if p.platform and p.platform != "" %}
+        <span class="fx-floating-badge fx-floating-badge--1" aria-hidden="true">{{ p.platform }}</span>
+        {% endif %}
+        {% if p.release_version and p.release_version != "" %}
+        <span class="fx-floating-badge fx-floating-badge--2" aria-hidden="true">{{ p.release_version }}</span>
+        {% endif %}
+      </div>
+
       <div class="detail-head">
         {% if p.app_icon and p.app_icon != "" %}
         <img
@@ -46,16 +67,16 @@
           {% endif %}
           <div class="detail-actions">
             {% if p.download_url and p.download_url != "" %}
-            <a class="btn" href="{{ p.download_url }}" target="_blank" rel="noopener">
+            <a class="btn btn-primary fx-magnetic" href="{{ p.download_url }}" target="_blank" rel="noopener">
               {{ p.download_label | default: "Download" }}{% if p.release_version and p.release_version != "" %} ({{ p.release_version }}){% endif %} ↓
             </a>
             {% endif %}
-            <a class="btn btn-secondary" href="{{ p.repo }}" target="_blank" rel="noopener">Repository ↗</a>
+            <a class="btn btn-secondary fx-magnetic" href="{{ p.repo }}" target="_blank" rel="noopener">Repository ↗</a>
             {% if p.release_url and p.release_url != "" %}
-            <a class="btn btn-ghost" href="{{ p.release_url }}" target="_blank" rel="noopener">Release-Notes ↗</a>
+            <a class="btn btn-ghost fx-magnetic" href="{{ p.release_url }}" target="_blank" rel="noopener">Release-Notes ↗</a>
             {% endif %}
             {% if p.website and p.website != "" %}
-            <a class="btn btn-secondary" href="{{ p.website }}" target="_blank" rel="noopener">Website ↗</a>
+            <a class="btn btn-secondary fx-magnetic" href="{{ p.website }}" target="_blank" rel="noopener">Website ↗</a>
             {% endif %}
           </div>
         </div>
@@ -94,7 +115,8 @@
       <h2 id="features-heading" class="detail-section-title">Funktionen &amp; Highlights</h2>
       <ul class="feature-grid">
         {% for feature in p.features %}
-        <li class="feature-card reveal">
+        <li class="feature-card fx-tilt-card reveal">
+          <div class="fx-card-glare" aria-hidden="true"></div>
           {% if feature contains ": " %}
             {% assign parts = feature | split: ": " %}
             {% assign f_title = parts[0] %}
