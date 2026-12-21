@@ -2,7 +2,7 @@
   icon: 📚
   slug: buecherwelt
   app_icon: assets/icons/buecherwelt/icon.png
-  image: "/assets/img/projects/buecherwelt.jpg"
+  image: /assets/img/projects/buecherwelt.jpg
   tagline: Offline-Bibliothek & Lese-DNA
   platform: Android
   platform_group: android
@@ -32,16 +32,16 @@
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt
   website: ''
-  release_version: v1.8.1
-  release_date: '2026-12-04'
-  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v1.8.1
-  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v1.8.1/app-release.apk
+  release_version: v2.0.0
+  release_date: '2026-12-19'
+  release_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/tag/v2.0.0
+  download_url: https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt/releases/download/v2.0.0/app-release.apk
   download_label: APK laden
 - name: Gideon's Übersetzer
   icon: 🌐
   slug: uebersetzer
   app_icon: assets/icons/uebersetzer/icon.png
-  image: "/assets/img/projects/uebersetzer.jpg"
+  image: /assets/img/projects/uebersetzer.jpg
   tagline: Offline-Übersetzer für Tolino-EPUBs
   platform: Windows · macOS · Linux
   platform_group: desktop
@@ -80,7 +80,7 @@
   icon: 📝
   slug: notizen
   app_icon: assets/icons/notizen/icon.png
-  image: "/assets/img/projects/notizen.jpg"
+  image: /assets/img/projects/notizen.jpg
   tagline: Local-first Meeting-Notizen mit Replay
   platform: Windows & macOS
   platform_group: desktop
@@ -117,7 +117,7 @@
   icon: 🌿
   slug: roemerplant
   app_icon: assets/icons/roemerplant/icon.svg
-  image: "/assets/img/projects/roemerplant.jpg"
+  image: /assets/img/projects/roemerplant.jpg
   tagline: Botanische Pflege & KI-Botaniker
   platform: Android
   platform_group: android
@@ -144,16 +144,16 @@
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/PlanzenR-mer
   website: ''
-  release_version: v2.14.0
-  release_date: '2026-11-22'
-  release_url: https://github.com/gschmalzhaf-cell/PlanzenR-mer/releases/tag/v2.14.0
-  download_url: https://github.com/gschmalzhaf-cell/PlanzenR-mer/releases/download/v2.14.0/RoemerPlant-v2.14.0.apk
+  release_version: v2.16.0
+  release_date: '2026-12-17'
+  release_url: https://github.com/gschmalzhaf-cell/PlanzenR-mer/releases/tag/v2.16.0
+  download_url: https://github.com/gschmalzhaf-cell/PlanzenR-mer/releases/download/v2.16.0/RoemerPlant-v2.16.0.apk
   download_label: APK laden
 - name: Gideon's Einkaufsliste
   icon: 🛒
   slug: einkaufsliste
   app_icon: assets/icons/einkaufsliste/icon.svg
-  image: "/assets/img/projects/einkaufsliste.jpg"
+  image: /assets/img/projects/einkaufsliste.jpg
   tagline: Cozy-Seasons-Liste mit Supermarkt-Logik
   platform: Android
   platform_group: android
@@ -190,7 +190,7 @@
   icon: 🧹
   slug: putzplan
   app_icon: assets/icons/putzplan/icon.svg
-  image: "/assets/img/projects/putzplan.jpg"
+  image: /assets/img/projects/putzplan.jpg
   tagline: Selbstlernender Haushalts- & Zeitbudget-Plan
   platform: Android
   platform_group: android
@@ -227,7 +227,7 @@
   icon: 🐣
   slug: tamagotschi
   app_icon: assets/icons/tamagotschi/icon.svg
-  image: "/assets/img/projects/tamagotschi.jpg"
+  image: /assets/img/projects/tamagotschi.jpg
   tagline: Retro-Pastell-Taschenhaustier mit Eigenleben
   platform: Android
   platform_group: android
@@ -255,8 +255,8 @@
     Benachrichtigungen bei Hunger, schlechter Gesundheit oder Heimweh'
   - 'Game-Over & Releases: Atmosphärischer Game-Over-Screen mit Geister-Pet & Heiligenschein; signierte APK/AAB-Releases via
     GitHub Actions'
-  - 'Bindung & Balancing (v1.2.0): verzeihendes Balancing (langsamere Decay-Raten, kranke Pets halbieren sich, Offline-Cap 6 h), Bindungs-XP
-    mit Level/Titel/Accessoires und dynamisches Material-You-Theme'
+  - 'Bindung & Balancing (v1.2.0): verzeihendes Balancing (langsamere Decay-Raten, kranke Pets halbieren sich, Offline-Cap
+    6 h), Bindungs-XP mit Level/Titel/Accessoires und dynamisches Material-You-Theme'
   language: Kotlin
   repo: https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi
   website: ''
@@ -269,7 +269,7 @@
   icon: 🎵
   slug: lieder-editor
   app_icon: assets/icons/lieder-editor/icon.svg
-  image: "/assets/img/projects/lieder-editor.jpg"
+  image: /assets/img/projects/lieder-editor.jpg
   tagline: SongBeamer-Lieder direkt im Browser bearbeiten
   platform: Web (Browser)
   platform_group: desktop
@@ -301,16 +301,16 @@
   language: TypeScript
   repo: https://github.com/gschmalzhaf-cell/Lieder-Editor
   website: https://gschmalzhaf-cell.github.io/Lieder-Editor/
-  release_version: v1.2.1
-  release_date: '2026-11-28'
-  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.2.1
+  release_version: v1.3.0
+  release_date: '2026-12-17'
+  release_url: https://github.com/gschmalzhaf-cell/Lieder-Editor/releases/tag/v1.3.0
   download_url: ''
   download_label: ''
 - name: Gideon's Autorenwerkstatt
   icon: ✍️
   slug: autorenwerkstatt
   app_icon: assets/icons/autorenwerkstatt/icon.png
-  image: "/assets/img/projects/autorenwerkstatt.jpg"
+  image: /assets/img/projects/autorenwerkstatt.jpg
   tagline: Schreibprogramm für Romane & Theaterstücke
   platform: Desktop (Win/macOS/Linux)
   platform_group: desktop
@@ -355,7 +355,7 @@
   icon: 🌳
   slug: stammbaum
   app_icon: assets/icons/stammbaum/icon.png
-  image: "/assets/img/projects/stammbaum.jpg"
+  image: /assets/img/projects/stammbaum.jpg
   tagline: Familienstammbaum erfassen, gestalten & drucken
   platform: Windows
   platform_group: desktop
@@ -369,8 +369,8 @@
     und Partnerschaften-Verwaltung, Fotos oder Monogramm-Avatare, 14 künstlerische Designs & 4 dynamische Layouts, Druck/Export
     als PDF & HTML-Familienbuch in 8 wählbaren Buchformaten mit dynamisch lesbarer Seitenaufteilung, SVG, Poster und Geburtstagskalender
     (.ics). Analyse-Werkzeuge wie Verwandtschaftsrechner und Plausibilitätsprüfung, GEDCOM 5.5.1 Import/Export, JSON mit automatischen
-    Backups, optionalem Kennwortschutz (PBKDF2+HMAC) sowie KI-Assistent & KI-Recherche (Mistral/Gemini/Antigravity oder Copy & Paste)
-    mit 1-Klick-Archivsuche.'
+    Backups, optionalem Kennwortschutz (PBKDF2+HMAC) sowie KI-Assistent & KI-Recherche (Mistral/Gemini/Antigravity oder Copy
+    & Paste) mit 1-Klick-Archivsuche.'
   features:
   - 'Personen erfassen: Vor-/Rufname, Geburtsname, Titel, Geburts-/Sterbedaten & -orte, Ereignisse (Hochzeit, Adoption, Umzug
     …), Notizen, Fotos/Dokumente'
@@ -379,14 +379,14 @@
     leerer Einträge'
   - 'Storybook-Oberfläche & Designs: „Familienatelier“ mit botanischem Heritage-Artwork, 14 Designs, 5 Kartenstilen, 6 Poster-Artworks
     (inkl. Dark Mode & Festlich), 4 Layouts (Klassisch, Lebensbaum, Kompakt quer, Fächer/Kreis) und 5 Ansichten (inkl. Sanduhr)'
-  - 'Druck & Export in 8 Buchformaten: PDF- & HTML-Familienbuch (A4/A5/A3, Fotobuch Quadratisch, US Letter) mit dynamisch lesbarer
-    Seitenaufteilung ohne Mikroschrift, Poster A0–A3, Kacheln mit Schnittmarken, SVG und Geburtstagskalender (.ics + HTML, frei
-    wählbares Jahr)'
+  - 'Druck & Export in 8 Buchformaten: PDF- & HTML-Familienbuch (A4/A5/A3, Fotobuch Quadratisch, US Letter) mit dynamisch
+    lesbarer Seitenaufteilung ohne Mikroschrift, Poster A0–A3, Kacheln mit Schnittmarken, SVG und Geburtstagskalender (.ics
+    + HTML, frei wählbares Jahr)'
   - 'Analyse: Verwandtschaftsrechner mit Verbindungspfad, Plausibilitätsprüfung (Datumsfehler, Duplikate, isolierte Personen,
     leere Partnerschaften), Geburtstags- & Jubiläumskalender'
-  - 'KI-Recherche & KI-Assistent (v1.9.0): 3-Tab-Dialog zum Finden fehlender Lebensdaten & Verwandter (Copy-&-Paste-Prompt oder
-    angebundene KI) mit Konfidenz-Ampel, Quellenangabe, Überschreibschutz & Undo, 1-Klick-Archivsuche (FamilySearch, CompGen/GEDBAS,
-    Matricula, Archion, Find a Grave, Wikipedia) sowie Designvorschlag, Freitext-Schnellerfassung & Familienchronik'
+  - 'KI-Recherche & KI-Assistent (v1.9.0): 3-Tab-Dialog zum Finden fehlender Lebensdaten & Verwandter (Copy-&-Paste-Prompt
+    oder angebundene KI) mit Konfidenz-Ampel, Quellenangabe, Überschreibschutz & Undo, 1-Klick-Archivsuche (FamilySearch,
+    CompGen/GEDBAS, Matricula, Archion, Find a Grave, Wikipedia) sowie Designvorschlag, Freitext-Schnellerfassung & Familienchronik'
   - 'Sicherheit & Portabilität: JSON mit automatischen Backups, portables Medien-Paket (.stammbaum.zip), optionaler Kennwortschutz
     (PBKDF2-HMAC-SHA256 + HMAC), GEDCOM 5.5.1 Import/Export, DE/EN'
   language: Python
