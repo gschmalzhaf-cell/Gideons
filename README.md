@@ -2,16 +2,16 @@
 
 GitHub-Pages-Übersicht über meine Projekte:
 
-- 📚 [Gideon's Bücherwelt](https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt) (`v1.8.1`)
-- 🌐 [Gideon's Übersetzer](https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer) (`v1.7.0`)
+- 📚 [Gideon's Bücherwelt](https://github.com/gschmalzhaf-cell/Gideon-s-B-cherwelt) (`v2.0.0`)
+- 🌐 [Gideon's Übersetzer](https://github.com/gschmalzhaf-cell/Gideon-s-bersetzer) (`v1.8.0`)
 - 📝 [Gideon's Notizen](https://github.com/gschmalzhaf-cell/AutoDoc) (`v1.9.1`)
-- 🌿 [Gideon's RömerPlant](https://github.com/gschmalzhaf-cell/PlanzenR-mer) (`v2.14.0`)
+- 🌿 [Gideon's RömerPlant](https://github.com/gschmalzhaf-cell/PlanzenR-mer) (`v2.16.0`)
 - 🛒 [Gideon's Einkaufsliste](https://github.com/gschmalzhaf-cell/Einkaufsliste) (`v2.4.0`)
-- 🧹 [Gideon's Putzplan](https://github.com/gschmalzhaf-cell/putzplan) (`v2.6.0`)
-- 🐣 [Gideon's Tamagot(s)chi](https://github.com/gschmalzhaf-cell/Gideon-s-Tamagotschi) (`v1.2.0`)
-- 🎵 [Gideon's Lieder-Editor](https://github.com/gschmalzhaf-cell/Lieder-Editor) (`v1.2.1`) · [Live-Demo](https://gschmalzhaf-cell.github.io/Lieder-Editor/)
+- 🧹 [Gideon's Putzplan](https://github.com/gschmalzhaf-cell/putzplan) (`v2.7.0`)
+- 🎵 [Gideon's Lieder-Editor](https://github.com/gschmalzhaf-cell/Lieder-Editor) (`v1.3.0`) · [Live-Demo](https://gschmalzhaf-cell.github.io/Lieder-Editor/)
 - ✍️ [Gideon's Autorenwerkstatt](https://github.com/gschmalzhaf-cell/Autorenwerkstatt) (`app-v0.4.0`)
 - 🌳 [Gideon's Stammbaum](https://github.com/gschmalzhaf-cell/Gideon-s-Stammbaum) (`v1.9.0`)
+- ⛏️ [Gideon's Sylvan AE2](https://github.com/gschmalzhaf-cell/AE2-Resource-Packs-for-Minecraft) – Waldmagie-Resource-Pack (64×64) für AE2
 
 ## Live
 
