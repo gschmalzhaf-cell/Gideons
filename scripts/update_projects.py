@@ -3,6 +3,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -24,10 +25,10 @@ NAME_MAP = {
     "planzenr-mer": "Gideon's RömerPlant",
     "einkaufsliste": "Gideon's Einkaufsliste",
     "putzplan": "Gideon's Putzplan",
-    "gideon-s-tamagotschi": "Gideon's Tamagot(s)chi",
     "lieder-editor": "Gideon's Lieder-Editor",
     "autorenwerkstatt": "Gideon's Autorenwerkstatt",
     "gideon-s-stammbaum": "Gideon's Stammbaum",
+    "ae2-resource-packs-for-minecraft": "Gideon's Sylvan AE2",
 }
 
 SLUG_MAP = {
@@ -38,10 +39,10 @@ SLUG_MAP = {
     "planzenr-mer": "roemerplant",
     "einkaufsliste": "einkaufsliste",
     "putzplan": "putzplan",
-    "gideon-s-tamagotschi": "tamagotschi",
     "lieder-editor": "lieder-editor",
     "autorenwerkstatt": "autorenwerkstatt",
     "gideon-s-stammbaum": "stammbaum",
+    "ae2-resource-packs-for-minecraft": "sylvan-ae2",
 }
 
 ICON_MAP = {
@@ -52,10 +53,10 @@ ICON_MAP = {
     "planzenr-mer": "🌿",
     "einkaufsliste": "🛒",
     "putzplan": "🧹",
-    "gideon-s-tamagotschi": "🐣",
     "lieder-editor": "🎵",
     "autorenwerkstatt": "✍️",
     "gideon-s-stammbaum": "🌳",
+    "ae2-resource-packs-for-minecraft": "⛏️",
 }
 
 _GH_AVAILABLE = None
@@ -191,15 +192,49 @@ def ensure_detail_page(slug, dry_run):
     return True
 
 
+def prune_deleted_repos(projects, repos, dry_run):
+    """Entfernt Eintraege, deren Repo nicht mehr oeffentlich existiert (geloescht/privat)."""
+    public_urls = set()
+    for repo in repos:
+        url = (repo.get("html_url") or "").rstrip("/").lower()
+        if url:
+            public_urls.add(url)
+    kept = []
+    removed = False
+    for p in projects:
+        url = str(p.get("repo", "")).rstrip("/").lower()
+        if url and url not in public_urls:
+            slug = p.get("slug", "")
+            print("- ENTFERNT (Repo nicht mehr oeffentlich): %s (%s)" % (p.get("name"), url))
+            if not dry_run and slug:
+                for d in (pathlib.Path("projekte") / slug, pathlib.Path("assets/icons") / slug):
+                    if d.is_dir():
+                        shutil.rmtree(d)
+                        print("  x entfernt: %s" % d)
+                img_dir = pathlib.Path("assets/img/projects")
+                if img_dir.is_dir():
+                    for img in img_dir.glob(slug + ".*"):
+                        img.unlink()
+                        print("  x entfernt: %s" % img)
+            removed = True
+            continue
+        kept.append(p)
+    return kept, removed
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     with open(DATA_FILE, encoding="utf-8") as fh:
         projects = yaml.safe_load(fh) or []
+
+    repos = list_public_repos()
+    projects, pruned = prune_deleted_repos(projects, repos, dry_run)
+
     known = {str(p.get("repo", "")).rstrip("/").lower() for p in projects}
 
-    changed = False
+    changed = pruned
     new_entries = []
-    for repo in list_public_repos():
+    for repo in repos:
         name = repo.get("name", "")
         if name.lower() in EXCLUDE or repo.get("archived"):
             continue
